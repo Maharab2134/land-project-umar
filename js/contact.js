@@ -74,7 +74,9 @@ function initFormValidation() {
   /* Real-time: clear invalid state on input */
   form.querySelectorAll("input, textarea, select").forEach((field) => {
     field.addEventListener("input", () => field.classList.remove("is-invalid"));
-    field.addEventListener("change", () => field.classList.remove("is-invalid"));
+    field.addEventListener("change", () =>
+      field.classList.remove("is-invalid"),
+    );
   });
 
   form.addEventListener("submit", function (e) {
@@ -117,9 +119,9 @@ function initFormValidation() {
     }
 
     /* Build WhatsApp message and open WhatsApp */
-    const name    = document.getElementById("name").value.trim();
-    const phone   = document.getElementById("phone").value.trim();
-    const email   = emailField ? emailField.value.trim() : "";
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = emailField ? emailField.value.trim() : "";
     const subject = document.getElementById("subject");
     const subjectText = subject
       ? subject.options[subject.selectedIndex].text

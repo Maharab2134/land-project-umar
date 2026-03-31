@@ -38,7 +38,7 @@ function setCurrentYear() {
 
 function initRevealAnimation() {
   const revealItems = document.querySelectorAll(
-    ".project-card, .location-section, .projects-cta"
+    ".project-card, .location-section, .projects-cta",
   );
 
   if (!("IntersectionObserver" in window)) {
@@ -57,26 +57,45 @@ function initRevealAnimation() {
     },
     {
       threshold: 0.12,
-    }
+    },
   );
 
   revealItems.forEach((item) => observer.observe(item));
 }
 
 function setActiveNavLink() {
-  const currentPage = window.location.pathname.split("/").pop();
+  const normalizePath = (value) => {
+    if (!value) return "/";
+
+    let path = value.split("#")[0].split("?")[0];
+    if (!path.startsWith("/")) {
+      path = `/${path}`;
+    }
+
+    if (path === "/index" || path === "/index.html") {
+      return "/";
+    }
+
+    if (path.endsWith(".html")) {
+      path = path.slice(0, -5);
+    }
+
+    if (path.length > 1 && path.endsWith("/")) {
+      path = path.slice(0, -1);
+    }
+
+    return path || "/";
+  };
+
+  const currentPath = normalizePath(window.location.pathname);
   const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
 
   navLinks.forEach((link) => {
-    const linkPage = link.getAttribute("href");
+    const linkPath = normalizePath(link.getAttribute("href"));
 
-    if (
-      linkPage === currentPage ||
-      (currentPage === "" && linkPage === "index.html") ||
-      (currentPage === "projects.html" && linkPage === "projects.html")
-    ) {
+    if (linkPath === currentPath) {
       link.classList.add("active");
-    } else if (linkPage !== "projects.html") {
+    } else {
       link.classList.remove("active");
     }
   });
